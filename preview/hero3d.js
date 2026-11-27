@@ -27,7 +27,7 @@ function estrella() {
 function estudio() {
   // Entorno de estudio generado por código (sin HDRI externo): cuarto gris con cajas de luz.
   const s = new THREE.Scene();
-  s.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x4b4744, side: THREE.BackSide })));
+  s.add(new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x67625e, side: THREE.BackSide })));
   const luz = (w, h, x, y, z, k, tinte = 0xffffff) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(tinte).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m);
@@ -43,7 +43,7 @@ function estudio() {
 try {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.92;
+  renderer.toneMappingExposure = 1.0;
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -85,9 +85,9 @@ try {
     renderer.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.5 : 2));
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
-    const s = movil ? Math.min(0.6, (w / h) * 1.05) : 0.8;
+    const s = movil ? Math.min(0.6, (w / h) * 1.28) : 0.8;
     todo.scale.setScalar(s);
-    todo.position.set(0, movil ? 0.75 : 0.72, 0);
+    todo.position.set(0, movil ? 0.62 : 0.72, 0);
   }
   ajusta();
   addEventListener('resize', ajusta);

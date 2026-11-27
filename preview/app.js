@@ -301,6 +301,11 @@
     if (joyaAct && ZONA[id].c.includes(joyaAct)) { puestas[id] = joyaAct; joyaAct = null; zonaAct = null; }
     else { zonaAct = zonaAct === id ? null : id; joyaAct = null; }
     todo();
+    // En teléfono: al elegir zona, sube la oreja hasta arriba para que la charola quede a la vista.
+    if (zonaAct && matchMedia('(max-width: 899px)').matches) {
+      const y = $('#lienzo').parentElement.getBoundingClientRect().top + scrollY;
+      if (scrollY < y - 4) scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    }
   };
   const tocaJoya = (id) => {
     if (zonaAct) {

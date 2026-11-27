@@ -172,7 +172,6 @@ i { font-style: italic; font-weight: 400; }
 .zona i { display: block; letter-spacing: 0; color: var(--marca); font-size: 1.02em; }
 .zona:hover, .zona.is-on { color: var(--marca); }
 .zona.is-no { opacity: .22; }
-@media (max-width: 620px) { .zona { font-size: .7rem; letter-spacing: .03em; } .config__ear { width: 94%; } }
 .config__lado { display: flex; gap: 26px; }
 .config__lado button { min-height: 44px; font-size: .95rem; letter-spacing: .06em; color: var(--gris); border-bottom: 1px solid transparent; transition: color .3s, border-color .3s; }
 .config__lado button.is-on { color: var(--tinta); border-color: var(--tinta); }
@@ -287,6 +286,70 @@ i { font-style: italic; font-weight: 400; }
 .sw::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--c); transition: transform .3s var(--ease); }
 .sw.is-on::before { transform: scale(1.25); box-shadow: 0 0 0 2px var(--blanco), 0 0 0 3px var(--c); }
 @media (max-width: 620px) { .maqueta__tag { display: none; } }
+
+/* ══ teléfono ══ */
+a, button { -webkit-tap-highlight-color: transparent; }
+.chip:active { transform: scale(.96); }
+.cita-movil { display: none; }
+.chrome { padding-top: max(var(--pad), env(safe-area-inset-top)); }
+.maqueta { bottom: max(var(--pad), env(safe-area-inset-bottom)); }
+.cart__pie { padding-bottom: max(var(--pad), env(safe-area-inset-bottom)); }
+.zona { min-width: 44px; }
+.footer nav a { padding: 6px 0; }
+.footer__cols p a { display: inline-block; padding: 9px 0; }
+
+/* En pantallas táctiles el «hover» se queda pegado tras el toque: se anula. */
+@media (hover: none) {
+  .chip:hover { color: var(--tinta); } .chip:hover .aro-f { fill: var(--blanco); } .chip:hover .aro-l { animation: none; }
+  .chip--tinta:hover { color: var(--papel); } .chip--tinta:hover .aro-f { fill: var(--tinta); } .chip--tinta:hover .aro-l { stroke: var(--tinta); }
+  .chip--marca:hover { color: #fff; } .chip--marca:hover .aro-f { fill: var(--marca); } .chip--marca:hover .aro-l { stroke: var(--marca); }
+  .joya:hover { background: none; } .joya:hover img { transform: none; }
+  .prod:hover .prod__media img, .mosaico__grid figure:hover img { transform: none; }
+  .zona:hover:not(.is-on) { color: inherit; }
+}
+
+@media (max-width: 899px) {
+  /* titulares: más grandes, en las líneas que hagan falta */
+  .giant { font-size: clamp(2.5rem, 12.6vw, 4.6rem); line-height: .96; padding-inline: 14px; }
+  .giant br { display: none; }
+  .label { font-size: 1.1rem; }
+  .hero__centro img { width: min(72vw, 400px); }
+  .hero__linea { font-size: clamp(1.02rem, 4.4vw, 1.4rem); max-width: 19em; margin-inline: auto; text-wrap: balance; }
+
+  /* frase: la estrella grande y el texto encimado abajo */
+  .frase { height: 94svh; min-height: 600px; }
+  .frase::before { display: none; }
+  .frase__texto { bottom: 92px; }
+
+  /* pasos: tres pantallas completas que se enciman al deslizar */
+  .paso { position: sticky; top: 0; height: 100svh; min-height: 0; box-shadow: 0 -24px 50px rgba(27, 22, 23, .22); }
+  .paso:first-child { box-shadow: none; }
+  .paso img { width: min(78vw, 46svh); height: auto; aspect-ratio: 4 / 5; margin-top: -9svh; }
+  .paso--b img { width: 112vw; max-width: none; aspect-ratio: 1; margin-top: -12svh; height: auto; }
+  .paso__movil { bottom: 13svh; font-size: clamp(2.3rem, 11vw, 3.4rem); }
+
+  /* arma tu oreja: la oreja se queda arriba mientras eliges la joya */
+  .config { gap: 26px; }
+  .config__lienzo { position: sticky; top: 0; z-index: 5; gap: 2px; margin: 0 -22px; padding: 62px 22px 4px; background: var(--papel); box-shadow: 0 16px 22px -16px rgba(27, 22, 23, .22); }
+  .config__ear { width: auto; height: min(38svh, 330px); }
+  .zona { font-size: .7rem; letter-spacing: .03em; }
+  .config__lado button { min-height: 40px; font-size: .82rem; }
+  .panel__titulo { font-size: clamp(2rem, 9vw, 2.8rem); }
+  .panel__sub { min-height: 0; }
+  .joya { padding: 14px 2px 12px; }
+  .joya__n { font-size: .82em; letter-spacing: .03em; }
+
+  .tienda { padding-inline: 14px; }
+  .quote p { font-size: clamp(2rem, 8.6vw, 3.2rem); }
+  .cierre__sub { font-size: 1.3rem; }
+  .footer { padding-bottom: 120px; }
+}
+
+@media (max-width: 620px) {
+  .cita-movil { display: inline-flex; position: fixed; right: var(--pad); bottom: max(var(--pad), env(safe-area-inset-bottom)); z-index: 64; min-height: 50px; padding: 0 26px; font-size: 1.08rem; }
+  .maqueta { padding: 6px 8px; gap: 2px; }
+  .maqueta > span { display: none; }
+}
 
 /* ── movimiento reducido ── */
 @media (prefers-reduced-motion: reduce) {
