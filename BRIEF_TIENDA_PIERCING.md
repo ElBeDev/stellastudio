@@ -1,8 +1,11 @@
 # Brief: Stella Studio, tienda en línea + estudio de piercing (nivel Awwwards)
 
 > Documento para el agente de código. Léelo completo antes de escribir una línea.
-> Todo lo que está entre `[CORCHETES]` es un dato que la dueña todavía no ha dado: usa un placeholder claro y lístalo en `PENDIENTES.md`, no lo inventes.
+> Todo lo que está entre `[CORCHETES]` es un dato que la dueña todavía no ha dado: usa un placeholder claro y anótalo en la sección 14, no lo inventes.
 > **La tienda es propia**: catálogo, inventario, pedidos y panel de administración son nuestros. No se usa Shopify ni ninguna plataforma de tienda de terceros (ver sección 8).
+> **Este archivo es el registro único del proyecto.** Lo que se decide, se construye o se mueve en la infraestructura se anota aquí (sección 15) en el mismo cambio.
+
+**Estado al 27 de noviembre de 2026:** hay una maqueta estática del inicio, en vivo en [stellastudio.cloud](https://stellastudio.cloud), con la dirección de arte ya aprobada y el configurador "Arma tu oreja" funcionando con piezas reales. Todavía no existe el proyecto Next.js ni nada de la tienda real (catálogo, checkout, pagos, panel). El detalle está en la sección 15.
 
 ---
 
@@ -17,6 +20,8 @@ Tomados del Instagram público [@stellastudio.sjr](https://www.instagram.com/ste
 | Ciudad | San Juan del Río, Querétaro |
 | Dirección | Vicente Riva Palacio #25, Centro (a 2 cuadras del Chedraui, a 1 de av. Juárez) |
 | Mapa | https://maps.app.goo.gl/XfjXtMeJaBpqy2Wp8 |
+| Dominio | `stellastudio.cloud` (registrado en Hostinger, ya apunta a Vercel; ver 15.2) |
+| Redes | Instagram [@stellastudio.sjr](https://www.instagram.com/stellastudio.sjr/) · Facebook [Stella Studio SJR](https://www.facebook.com/Stellastudiosjr/) |
 | Horario | Lunes a viernes 1 pm a 7 pm, sábado 1 pm a 5 pm |
 | WhatsApp | 442 499 8383 (`https://wa.me/524424998383`) |
 | Citas | Por WhatsApp o DM; también reciben sin cita |
@@ -28,7 +33,7 @@ Tomados del Instagram público [@stellastudio.sjr](https://www.instagram.com/ste
 | Tono | Cercano y juguetón ("ven a crear tu ear styling", "tu próximo crush en forma de piercing", "cae a chismear") |
 | Frase de Victoria | "Todo lo que brilla en mí, lo aprendí a entregar en cada perforación." |
 
-Las fotos capturadas están en `/_insumos/instagram` (21 orejas terminadas, 5 de piezas, logo; 628 px de ancho) y `/_insumos/facebook` (9 tops con gema rosa, todos con el mismo fondo y encuadre; 1092 px). Sirven para maquetar, **no para producción**. Para producción se necesitan los originales y el permiso de las clientas que aparecen.
+Las fotos capturadas están en `/_insumos/instagram` (21 orejas terminadas, 5 de piezas, logo; 628 px de ancho) y `/_insumos/facebook` (9 tops con gema rosa, todos con el mismo fondo y encuadre; 1092 px). Sirven para maquetar, **no para producción**. Para producción se necesitan los originales y el permiso de las clientas que aparecen. `/_insumos` no está en el repositorio (ver 15.2).
 
 Precios vistos solo en promociones y en la vitrina de su portada de Facebook (referencia, no catálogo): perforación con joyería básica de titanio $350, con acero quirúrgico $300; promo de oreja con labret $250; labrets de acero quirúrgico en vitrina desde $150. El catálogo real y sus precios siguen pendientes.
 
@@ -70,7 +75,7 @@ Usa la última versión estable de cada cosa. Antes de instalar, revisa la docum
 | Pagos | `[PROCESADOR DE PAGOS]` | Por defecto Mercado Pago. El formulario de tarjeta es del procesador, nunca nuestro |
 | Correo | `[PROVEEDOR DE CORREO]` | Confirmación de pedido, envío, "ya hay stock" |
 | Citas | WhatsApp con mensaje prellenado | Es lo que ya usa; `https://wa.me/524424998383` |
-| Deploy | Vercel | |
+| Deploy | Vercel | Proyecto `stellastudio`, dominio `stellastudio.cloud`. Cada push a `main` despliega (ver 15.2) |
 
 Mientras no exista la base de datos, trabaja contra una capa `lib/commerce/` con datos mock que tenga **la misma interfaz** que tendrá la real. Cambiar de mock a la base de datos debe ser cambiar un archivo.
 
@@ -129,12 +134,14 @@ Evita: fondo negro, crema con dorado, etiquetas en monoespaciada tipo "(01) Secc
 1. **Hero a sangre:** foto macro de una pieza teñida con el color de marca, logo blanco al centro y una línea ("*Body* PIERCING *y joyería en* SAN JUAN DEL RÍO."). Carga rápido: es una foto, no 3D.
 2. **Frase con pieza 3D:** sobre papel, la estrella de 4 puntas girando lento y reaccionando al cursor, con el titular encimado ("UNA PERFORACIÓN NUNCA ES *suficiente.*"). Primero se ve el póster y el texto, luego entra el 3D.
 3. **Presentación** centrada: quién es, técnica y materiales, botón de cita.
-4. **Pasos** en tres paneles de color con scroll horizontal anclado: "*elige la* ZONA, *elige la* JOYA, *estrena* PIERCING."
+4. **Pasos** en tres paneles de color: "*elige la* ZONA, *elige la* JOYA, *estrena* PIERCING." En escritorio, scroll horizontal anclado; en teléfono, tres pantallas completas que se enciman al deslizar.
 5. **Arma tu oreja**, el configurador completo, no un teaser.
 6. **La joyería:** retícula de piezas con nombre, precio y añadir al carrito.
 7. **Frase de Victoria** en grande.
 8. **Portafolio:** mosaico de orejas terminadas con botón flotante a Instagram.
-9. **Cierre:** "¿LISTA *para tu* SIGUIENTE PIERCING?" y botón de cita. Dirección, horario y contacto en el pie.
+9. **Cierre:** "¿LISTA *para tu* SIGUIENTE PIERCING?", la línea "Con cita o sin cita. Cae a chismear." y botón de cita. Dirección, horario y contacto en el pie.
+
+Flotando en todo momento: MENÚ, cita y carrito. En teléfono la cita baja a la esquina inferior derecha, al alcance del pulgar.
 
 ### Tienda
 - Filtros por **zona del cuerpo, tipo de pieza, material, calibre (gauge), largo/diámetro, color de gema, precio**.
@@ -160,10 +167,12 @@ Contenido editorial, animación sobria. La página de bioseguridad debe sentirse
 ### Comportamiento
 1. Se muestra una oreja (izquierda/derecha conmutables).
 2. Hay **zonas activas** con puntos: lóbulo (1.º, 2.º, 3.º), lóbulo alto, hélix, forward helix, flat, tragus, anti-tragus, conch, rook, daith, snug, industrial.
-3. Al tocar una zona: la cámara se acerca, se abre un panel con el nombre de la perforación, tiempo aproximado de cicatrización, y las **piezas compatibles** de la tienda.
+3. Al tocar una zona se abre un panel con el nombre de la perforación, tiempo aproximado de cicatrización, y las **piezas compatibles** de la tienda. En el nivel B (3D) además la cámara se acerca; en el nivel A no hay acercamiento, porque las etiquetas se salen del encuadre.
 4. Al elegir una pieza, aparece colocada en la oreja. Se pueden poner varias en distintas zonas.
 5. Resumen fijo: lista de piezas, total en MXN, y dos botones: **"Añadir al carrito"** y **"Agendar este diseño"**.
 6. La configuración se guarda en la URL para compartirla (`?c=...`) y se puede descargar como imagen.
+
+La maqueta tiene hoy 8 zonas (flat, hélix, mid hélix, upper lobe, 2.º lóbulo, tragus, conch, lóbulo). Daith está fuera hasta tener fotos de aros; las demás de la lista se agregan cuando Victoria confirme cuáles hace. El punto 6 (guardar en la URL y descargar como imagen) sigue pendiente.
 
 El configurador cubre la oreja. Nostril, labio y ombligo, que ella también perfora, entran a la tienda por el filtro de zona del cuerpo, sin configurador.
 
@@ -176,6 +185,8 @@ El configurador cubre la oreja. Nostril, labio y ombligo, que ella también perf
 - A un lado, la **charola**: las piezas recortadas en retícula, con nombre y precio.
 - Se arma en los dos sentidos: zona y luego joya (se atenúan las que no le van), o joya y luego zona (se encienden las zonas compatibles).
 - Arranca con un diseño de ejemplo ya puesto, para que no se vea vacío.
+- **En teléfono** la oreja se queda fija arriba mientras se recorre la charola, para ver la pieza caer en su lugar; al tocar una zona, la página sube sola hasta dejar la oreja arriba y la charola a la vista.
+- Un solo catálogo alimenta la charola, la tienda y el carrito.
 - Funciona en cualquier teléfono. Es además el fallback del nivel B.
 
 **Nivel B (después, mejora): oreja 3D.**
@@ -264,7 +275,10 @@ Genera una plantilla vacía de este CSV con 3 filas de ejemplo.
 - **Hover en productos:** acercamiento lento de la foto; segunda foto o modelo 3D si existe.
 - **Carrito:** panel lateral con entrada escalonada de los ítems; contador que "late" al añadir.
 - **Filtros:** reacomodo con Flip.
-- **Hotspots de la oreja:** pulso suave; al elegir, zoom de cámara con inercia.
+- **Trazo a mano:** el óvalo de cada botón se vuelve a trazar al pasar el cursor; la pieza elegida se encierra a pluma.
+- **Puntos de la oreja:** pulsan solo las zonas compatibles con la pieza elegida. Zoom de cámara con inercia únicamente en el nivel B (3D).
+- **Piezas:** al colocarse, entran girando y encogiéndose hasta su lugar.
+- En pantallas táctiles no hay estados de hover (se quedan pegados tras el toque); la respuesta es al presionar.
 
 ### Accesibilidad del movimiento
 Con `prefers-reduced-motion: reduce`: sin scroll suave, sin parallax, sin preloader, transiciones a fundidos simples, 3D estático. El sitio debe verse completo y bien así.
@@ -346,6 +360,20 @@ Pensado para que Victoria lo use desde el teléfono, entre clientas.
 - SEO: metadatos por producto, datos estructurados `Product` y `LocalBusiness`, sitemap, Open Graph con imagen generada por producto.
 - Banner de cookies y aviso de privacidad conforme a la ley mexicana (LFPDPPP).
 
+### En teléfono (decidido y probado en la maqueta)
+- Titulares a ~12.6vw, con cortes de línea propios: los pares que no deben separarse van con espacio duro ("NUNCA ES", "EAR STYLING", "que tanto").
+- Pasos: tres pantallas completas con `position: sticky` que se enciman.
+- Configurador: oreja fija arriba (máx. 38 % del alto de pantalla), charola de 3 columnas debajo.
+- Botón de cita fijo abajo a la derecha. MENÚ y carrito arriba.
+- Áreas de toque de 44 px como mínimo. Márgenes seguros de iOS (`env(safe-area-inset-*)`).
+- Tienda en 2 columnas, portafolio en 3.
+
+### Al compartir el enlace
+- Título: "Stella Studio · Body piercing y joyería". Descripción: "Arma ese ear styling que tanto quieres. Piercing con aguja americana y joyería de titanio en San Juan del Río."
+- Miniatura `og.jpg` de 1200×630 (logo blanco sobre el hero cereza), menos de 100 KB para que WhatsApp la muestre.
+- Ícono de pestaña: la "S" del logo en blanco sobre círculo cereza. Ícono al guardar en el teléfono: logo negro sobre papel.
+- Mientras los precios sean de ejemplo, la página lleva `noindex`: se puede compartir, pero no sale en buscadores. Quitarlo al publicar el catálogo real.
+
 ---
 
 ## 10. Estructura del proyecto
@@ -357,7 +385,8 @@ Pensado para que Victoria lo use desde el teléfono, entre clientas.
 /app/api               Webhook de pagos, subida de imágenes
 /components
   /ui                  Botones, inputs, panel, menú
-  /motion              Revelados, transición de página, magnético
+  /ui/trazo            Óvalos de pluma, puntos de plumón y flechas a mano
+  /motion              Revelados, transición de página
   /tres                Canvas, <Pieza/>, <Oreja3D/>, materiales, luces
   /oreja               Configurador (2D, 3D, panel, resumen)
   /tienda              Tarjeta, filtros, galería, carrito
@@ -377,11 +406,15 @@ PENDIENTES.md          Todo lo que falta que decida o entregue la dueña
 CREDITOS.md            Licencias de modelos, HDRI, fuentes
 ```
 
+Esa es la estructura objetivo del proyecto Next.js. Lo que hay hoy en el repositorio es otra cosa, más chica, y está descrito en 15.3.
+
 ---
 
 ## 11. Fases de trabajo
 
 Trabaja en este orden. Al terminar cada fase: que compile, que no haya errores de tipos ni de lint, y un resumen corto de lo hecho y lo pendiente. No empieces una fase sin cerrar la anterior.
+
+**Fase previa. Maqueta estática del inicio. (Hecha, 27 nov 2026.)** Sirvió para decidir la dirección de arte, el configurador con piezas reales, el trazo a mano y el comportamiento en teléfono. Vive en `preview/` y es la referencia visual y de comportamiento para las fases 3 y 4: se porta, no se rediseña. Ver sección 15.
 
 **Fase 0. Base.** Proyecto, tokens de diseño, tipografías, layout, navegación, Lenis, sistema de motion, capa de comercio con mocks (12 productos de ejemplo de distintos tipos).
 
@@ -429,12 +462,17 @@ Trabaja en este orden. Al terminar cada fase: que compile, que no haya errores d
 6. Componentes chicos, tipados, sin `any`.
 7. Si algo de este brief es inviable o contradictorio, dilo y propón alternativa antes de improvisar.
 8. Prioridad cuando haya conflicto: **que se pueda comprar > que cargue rápido > que sea accesible > que se vea espectacular.**
+9. **Mantén este archivo al día.** Cada decisión, cambio de infraestructura o cosa que se descarta se anota en la sección 15 en el mismo commit. Si lo que construyes contradice lo que dice aquí, corrige el brief.
+10. Antes de proponer diseño, revisa la sección 3 y su lista de "Evita". Si algo se ve a plantilla, no pasa.
 
 ---
 
 ## 14. Lo que tiene que entregar la dueña
 
-Copia esto a `PENDIENTES.md` al iniciar:
+Por ahora los pendientes viven aquí. Al arrancar la fase 0 se copian a `PENDIENTES.md`.
+
+- [ ] **Elegir el color de marca:** cereza, fucsia o ciruela (se comparan en la barrita de la maqueta)
+- [ ] Confirmar que se pueden usar en el sitio las fotos de clientas que hoy salen en la maqueta
 
 - [x] Nombre de la marca: Stella Studio
 - [ ] Logo en vector (solo hay recorte de pantalla)
@@ -453,4 +491,143 @@ Copia esto a `PENDIENTES.md` al iniciar:
 - [ ] Políticas de cambios y devoluciones (por higiene, la joyería usada normalmente no se devuelve)
 - [x] WhatsApp, Instagram, dirección y horario (sección 0; confirmar que siguen vigentes)
 - [ ] Qué entra a la tienda en línea: solo joyería de piercing, o también collares, maquillaje y concept store
-- [ ] Dominio
+- [x] Dominio: `stellastudio.cloud`, ya conectado
+
+---
+
+## 15. Registro: lo hecho hasta hoy
+
+Última actualización: 27 de noviembre de 2026.
+
+### 15.1 Qué existe
+
+Una **maqueta estática del inicio** (HTML, CSS y JavaScript sin framework ni build; three.js desde CDN). No es el proyecto Next.js de la fase 0: es la referencia que ese proyecto tiene que portar.
+
+| | |
+|---|---|
+| En vivo | https://stellastudio.cloud |
+| Vista en marco de teléfono | https://stellastudio.cloud/movil.html |
+| Repositorio | https://github.com/ElBeDev/stellastudio (rama `main`) |
+| Alterno de Vercel | https://stellastudio.vercel.app |
+
+### 15.2 Infraestructura
+
+**Repositorio.** Público. `_insumos/` está en `.gitignore`: son 37 MB de capturas crudas con orejas de clientas y no deben subirse. Solo existen en la máquina de desarrollo, así que hay que respaldarlas aparte. Las imágenes que la maqueta necesita sí van en `preview/img/`.
+
+**Vercel.** Proyecto `stellastudio`, conectado al repositorio: cada push a `main` despliega solo. `vercel.json` hace que sirva únicamente `preview/`, sin build ni instalación; el brief, los scripts y lo demás no quedan expuestos en el sitio.
+
+**Dominio.** `stellastudio.cloud`, registrado en Hostinger y con los DNS de Hostinger (`hermes.dns-parking.com`, `artemis.dns-parking.com`). Registros puestos el 27 de noviembre de 2026, en lugar de los dos de parking que traía:
+
+| Tipo | Nombre | Valor | TTL |
+|---|---|---|---|
+| A | `@` | `216.198.79.1` y `64.29.17.1` | 300 |
+| CNAME | `www` | `b5ad354d53fe7e4b.vercel-dns-017.com.` | 300 |
+
+No hay registros de correo. Si se agrega correo con el dominio, van aparte y sin tocar estos dos.
+
+- **Dominio principal:** `stellastudio.cloud`. `www` redirige ahí (308) y HTTP redirige a HTTPS.
+- **Certificados:** los emite y renueva Vercel. No se usa certbot ni nada manual.
+
+**Cómo trabajar.**
+
+```
+cd preview && python3 -m http.server 4173      # ver en http://localhost:4173
+git push                                       # publica en stellastudio.cloud
+vercel domains inspect stellastudio.cloud      # estado del dominio
+```
+
+### 15.3 Archivos
+
+```
+BRIEF_TIENDA_PIERCING.md   Este documento
+vercel.json                Vercel sirve solo preview/
+.gitignore                 Deja fuera _insumos/, .env y demás
+preview/
+  index.html               El inicio, con metadatos para compartir
+  styles.css               Tokens, secciones y bloque de teléfono al final
+  app.js                   Catálogo, trazo a mano, carrito, pasos, tienda, configurador
+  hero3d.js                La estrella 3D (three.js, geometría por código, sin modelos ni HDRI externos)
+  movil.html               El inicio dentro de un marco de 390 px, para enseñarlo en escritorio
+  og.jpg                   Miniatura al compartir
+  favicon.png, apple-touch-icon.png
+  img/
+    fb-*.webp              Fotos de producto (fondo salvia, pinzas)
+    c-*.webp               Las mismas piezas recortadas, con transparencia
+    oreja-*.webp           Orejas terminadas para portafolio y pasos
+    pieza-*.webp           Fotos sueltas de Instagram (hoy sin usar en la página)
+    hero.webp              Foto del hero
+    logo-blanco.png, logo-negro.png
+scripts/recortar-piezas/   mascara.swift (Vision de macOS) + recorta.py (Pillow) + LEEME.md
+_insumos/                  Capturas crudas y recortes maestros. Fuera del repositorio
+```
+
+Dentro de `app.js`, lo que hay que saber para portarlo:
+
+| Pieza | Qué es | A dónde va en el proyecto real |
+|---|---|---|
+| `JOYAS` | Catálogo único (nombre, precio, foto, tamaño en la oreja) | `lib/commerce/` (mock) |
+| `ZONAS` | Ancla, lado y altura de etiqueta, giro, factor de tamaño y piezas compatibles por zona | `data/zonas.ts` |
+| `suave`, `enPildora`, `encierra`, `flecha` | Generadores del trazo a mano | `components/ui/trazo` |
+| `tocaZona`, `tocaJoya`, `pintaPuestas`, `pintaEstado`, `pintaResumen` | Lógica del configurador | `components/oreja` + store de Zustand |
+| `alCarrito`, `pintaCart` | Carrito en memoria | store de Zustand con persistencia |
+| `mide`, `mueve` | Scroll horizontal anclado de los pasos | `components/motion` |
+
+### 15.4 Qué hace y qué no
+
+**Hace:**
+- Las nueve secciones del inicio (sección 4), en escritorio y teléfono.
+- Configurador: 8 zonas, 9 piezas reales, oreja izquierda y derecha, los dos sentidos de armado, resumen con total, mandar todo al carrito, y enlace de WhatsApp con el diseño escrito.
+- Carrito lateral: añadir desde la tienda o desde el configurador, quitar, subtotal.
+- Menú a pantalla completa. Cambio de color de marca en vivo (barrita de la maqueta).
+- Movimiento reducido: sin preloader, sin anclaje horizontal, sin animaciones.
+- Accesibilidad básica: zonas y piezas son botones con nombre, menú y carrito atrapan el foco y cierran con Escape, el 3D tiene texto alternativo y póster si no hay WebGL.
+
+**No hace todavía:**
+- Es solo el inicio: no hay catálogo con filtros, página de producto, estudio, cuidados ni legales.
+- El carrito no persiste al recargar y "Ir a pagar" está deshabilitado. No hay checkout, pagos, correos ni panel.
+- El diseño de la oreja no se guarda en la URL ni se descarga como imagen.
+- Sin daith (faltan fotos de aros). Sin oreja 3D (nivel B).
+- Nombres de producto, precios y compatibilidad por zona son **de ejemplo**. Cicatrización y calibres no aparecen porque no hay datos confirmados.
+- Sin banner de cookies ni aviso de privacidad.
+
+### 15.5 Decisiones tomadas
+
+Todas del 27 de noviembre de 2026.
+
+| # | Decisión | Por qué |
+|---|---|---|
+| 1 | Tienda propia, sin Shopify | Lo pidió el desarrollador: catálogo, pedidos y panel son nuestros |
+| 2 | Se descartó la primera maqueta (negro, crema, dorado, etiquetas monoespaciadas) | Se veía genérica, de plantilla, y el negro apagaba todo |
+| 3 | Dirección de arte nueva con verostudio.com como referencia de presentación | Fondo claro con color a sangre, serif con MAYÚSCULAS y cursivas, mucho aire |
+| 4 | Color de marca propuesto: cereza `#8f1537` | Sale de sus promos. Falta que lo confirme la dueña |
+| 5 | "Curación" fuera del vocabulario; se dice "ear styling" o "diseño" | En español se entiende como sanar una herida |
+| 6 | El configurador usa las piezas reales recortadas, no íconos | Las formas dibujadas se veían genéricas |
+| 7 | Sin acercamiento al elegir zona (nivel A) | Con las etiquetas alrededor se salía del encuadre |
+| 8 | Daith fuera por ahora | No hay fotos de aros ni clickers |
+| 9 | Trazo a mano en botones, puntos y flechas | Rectángulos y rombos se veían a IA; el trazo sale de cómo ella anota sus fotos |
+| 10 | El destello del logo no se usa como ícono de interfaz | Hoy se lee como "función de IA" |
+| 11 | Sin cursor personalizado ni botones magnéticos | La referencia no los usa y se sentían de plantilla |
+| 12 | Dominio principal sin `www` | Más corto para compartir; `www` redirige |
+| 13 | `noindex` mientras haya precios de ejemplo | Para compartir el enlace sin que Google publique precios falsos |
+| 14 | `_insumos/` fuera del repositorio | El repositorio es público y son fotos de clientas |
+| 15 | En teléfono: oreja fija, pasos encimados, cita abajo a la derecha | Que todo se pueda hacer con el pulgar y viendo la oreja |
+
+### 15.6 Cómo se probó y qué falta probar
+
+- **Escritorio:** en Chrome, recorriendo cada sección y usando configurador, carrito y menú.
+- **Teléfono:** con navegador emulado y táctil a 390×844, y también a 320 y 430 px de ancho. Sin desbordes ni errores de consola.
+- **Dominio:** registros nuevos propagados en los 28 puntos de prueba de Hostinger; el sitio responde con certificado válido.
+- **Etiquetas para compartir:** se leen bien pidiendo la página como la pide el lector de Facebook y WhatsApp.
+
+Falta:
+- Probar en teléfonos reales (iPhone y un Android de gama media): que la oreja fija no apriete con la barra de Safari visible y que la estrella 3D corra fluida.
+- Ver la miniatura dentro de un chat real de WhatsApp.
+- Lighthouse. No se ha corrido.
+- Lector de pantalla y recorrido completo solo con teclado.
+
+### 15.7 Lo que sigue
+
+1. **De la dueña** (sección 14): elegir color, confirmar el uso de fotos de clientas, decir qué entra a la tienda, mandar fotos de aros.
+2. **Nuestro:** decidir si el repositorio pasa a privado. Respaldar `_insumos/`.
+3. **Fase 0:** crear el proyecto Next.js y portar la maqueta según la tabla de 15.3. El `vercel.json` actual se quita en ese momento, porque Vercel detecta Next.js solo.
+
