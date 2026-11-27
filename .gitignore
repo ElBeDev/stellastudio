@@ -1,0 +1,8 @@
+# Material crudo de la dueña (fotos, capturas, csv). No se publica.
+_insumos/
+
+.DS_Store
+node_modules/
+.env*
+!.env.example
+.vercel
